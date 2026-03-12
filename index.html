@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Ultimate Stall Experience | GVP Rushikonda</title>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;500;700&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+    
+    <!-- Icons & Animation Libs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <style>
+        :root {
+            --accent-savory: #ff5f00;
+            --accent-sweet: #d4a373;
+            --bg-dark: #050505;
+            --text-light: #f0f0f0;
+            --font-main: 'Space Grotesk', sans-serif;
+            --font-heading: 'Syncopate', sans-serif;
+            --font-serif: 'Fraunces', serif;
+            --nav-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Scoped cursor for desktop only */
+        @media (min-width: 1024px) {
+            * { cursor: none; }
+            #cursor {
+                position: fixed;
+                width: 20px;
+                height: 20px;
+                background: white;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                mix-blend-mode: difference;
+                transition: transform 0.1s ease;
+            }
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        .noise {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* --- Improved Navigation --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            height: var(--nav-height);
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.6);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .brand-logo {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: clamp(0.8rem, 2vw, 1.1rem);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-date {
+            font-family: var(--font-heading);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            padding: 8px 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 2px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            padding-top: var(--nav-height);
+        }
+
+        .side {
+            position: relative;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .savory-side {
+            background: linear-gradient(135deg, #111, #1a0a00);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sweet-side {
+            background: linear-gradient(225deg, #111, #1a1400);
+        }
+
+        @media (min-width: 1024px) {
+            .side:hover { width: 60%; }
+            .side:hover + .side { width: 40%; }
+            .side:has(+ .side:hover) { width: 40%; }
+        }
+
+        canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.2rem, 8vw, 5rem);
+            line-height: 0.9;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        .savory-text { color: var(--accent-savory); text-shadow: 0 0 30px rgba(255,95,0,0.2); }
+        .sweet-text { 
+            color: var(--accent-sweet); 
+            font-family: var(--font-serif); 
+            text-transform: none; 
+            letter-spacing: 0;
+            font-weight: 200;
+        }
+
+        .hero-tagline {
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            opacity: 0.6;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Responsive Design Tweaks --- */
+        @media (max-width: 1023px) {
+            .hero { flex-direction: column; height: auto; min-height: 100vh; }
+            .side { width: 100% !important; height: 50vh; min-height: 400px; }
+            .hero-title { font-size: 3.5rem; }
+            .section-padding { padding: 5rem 6%; }
+            nav { height: 70px; padding: 0 4%; }
+            .brand-logo { letter-spacing: 1.5px; }
+        }
+
+        /* --- Sections --- */
+        .section-padding { padding: 10rem 5%; }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: clamp(2rem, 5vw, 4rem);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--accent-savory);
+        }
+
+        .sweet-card::before { background: var(--accent-sweet); }
+
+        .section-label {
+            font-family: var(--font-heading);
+            font-size: 0.7rem;
+            color: var(--accent-savory);
+            margin-bottom: 1.5rem;
+            display: block;
+            letter-spacing: 3px;
+        }
+
+        /* --- Menu Cards --- */
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .menu-item {
+            padding: 3rem 2rem;
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .menu-item:hover {
+            border-color: var(--accent-savory);
+            transform: translateY(-8px);
+            background: #0f0f0f;
+        }
+
+        .price {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .old-price {
+            font-size: 1rem;
+            text-decoration: line-through;
+            opacity: 0.3;
+            font-weight: 300;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: var(--accent-savory);
+            color: black;
+            font-size: 0.6rem;
+            font-family: var(--font-heading);
+            padding: 4px 10px;
+            font-weight: 900;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 1.2rem 2.8rem;
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: black;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+        }
+
+        footer {
+            padding: 4rem 5%;
+            background: #030303;
+            border-top: 1px solid #111;
+            text-align: center;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div class="noise"></div>
+
+    <nav>
+        <a href="#" class="brand-logo">GVP COLLISION</a>
+        <div class="nav-date">MARCH 13-14</div>
+    </nav>
+
+    <section class="hero">
+        <div class="side savory-side">
+            <canvas id="canvas-savory"></canvas>
+            <div class="hero-content">
+                <span class="hero-tagline" style="color: var(--accent-savory)">The Filling Station</span>
+                <h1 class="hero-title savory-text">FEEL THE<br>CRUNCH</h1>
+                <p class="hero-tagline">SAVORY BLEND STATION</p>
+                <a href="#savory-menu" class="cta-button">VIEW MENU</a>
+            </div>
+        </div>
+
+        <div class="side sweet-side">
+            <canvas id="canvas-sweet"></canvas>
+            <div class="hero-content">
+                <span class="hero-tagline" style="color: var(--accent-sweet)">Choco Ember</span>
+                <h1 class="hero-title sweet-text">Crafted with<br>Cocoa</h1>
+                <p class="hero-tagline">MADE WITH LOVE</p>
+                <a href="#sweet-info" class="cta-button">DISCOVER</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="about-grid">
+            <div class="glass-card reveal">
+                <span class="section-label">THE LOCATION</span>
+                <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); font-family: var(--font-heading); margin-bottom: 1.5rem; line-height: 1;">GVP RUSHIKONDA</h2>
+                <p style="opacity: 0.6; font-size: 1.1rem; line-height: 1.7; font-weight: 300;">
+                    Visit us at the Rushikonda Branch for a two-day culinary takeover. 
+                    From high-octane spice to the velvet smooth Kadabra dark chocolates.
+                </p>
+            </div>
+            <div class="reveal" style="text-align: right;">
+                <h3 style="font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 4.5rem); font-style: italic; font-weight: 200;">"Fire meets velvet."</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="savory-menu" class="section-padding" style="background: #080808;">
+        <div style="text-align: center; margin-bottom: 5rem;">
+            <span class="section-label">SAVORY SELECTION</span>
+            <h2 style="font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3rem);">CHOOSE YOUR PACK</h2>
+        </div>
+        
+        <div class="menu-container">
+            <div class="menu-item reveal">
+                <span class="section-label">ENTRY</span>
+                <h3>Small Pack</h3>
+                <p style="opacity: 0.4; font-size: 0.9rem;">Any Flavor, Your Choice.</p>
+                <div class="price">
+                    <span class="old-price">₹70</span> ₹49
+                </div>
+            </div>
+
+            <div class="menu-item reveal" style="border-color: var(--accent-savory); background: #0c0c0c;">
+                <div class="popular-badge">BEST SELLER</div>
+                <span class="section-label" style="color: var(--accent-savory)">PREMIUM</span>
+                <h3>Jumbo Pack</h3>
+                <p style="opacity: 0.4; font-size: 0.9rem;">Maximum Crunch Experience.</p>
+                <div class="price">
+                    <span class="old-price">₹100</span> ₹59
+                </div>
+            </div>
+
+            <div class="menu-item reveal">
+                <span class="section-label">COLOSSAL</span>
+                <h3>Combo Pack</h3>
+                <p style="opacity: 0.4; font-size: 0.9rem;">Jumbo + Small Pack Bundle</p>
+                <div class="price">
+                    <span class="old-price">₹110</span> ₹99
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sweet-info" class="section-padding">
+        <div class="about-grid">
+            <div class="reveal">
+                <i class="fas fa-certificate" style="font-size: 2.5rem; color: var(--accent-sweet); margin-bottom: 2rem;"></i>
+                <h2 style="font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 200;">Handmade Selection</h2>
+                <p style="opacity: 0.6; font-size: 1.1rem; margin-top: 1rem; line-height: 1.6;">
+                    70% Pure Cocoa. Artisanal Craft. <br>
+                    Hand-curated by <strong>@vineel_vinnu_17</strong>.
+                </p>
+            </div>
+            <div class="glass-card sweet-card reveal">
+                <span class="section-label" style="color: var(--accent-sweet);">CHOCO EMBER</span>
+                <p style="font-size: 1.3rem; line-height: 1.6; font-weight: 300;">
+                    "Prepared with care, creativity, and the finest cocoa. 
+                    Each bite is designed for a rich, smooth, and memorable experience."
+                </p>
+                <div style="margin-top: 2rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                    <span style="border: 1px solid var(--accent-sweet); padding: 6px 16px; border-radius: 40px; font-size: 0.6rem; letter-spacing: 1px;">HANDMADE</span>
+                    <span style="border: 1px solid var(--accent-sweet); padding: 6px 16px; border-radius: 40px; font-size: 0.6rem; letter-spacing: 1px;">70% COCOA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="brand-logo" style="margin-bottom: 2rem;">THE COLLISION</div>
+        <div style="display: flex; justify-content: center; gap: 2.5rem; margin-bottom: 2rem;">
+            <a href="#" style="color: white; opacity: 0.5;"><i class="fab fa-instagram fa-lg"></i></a>
+            <a href="#" style="color: white; opacity: 0.5;"><i class="fas fa-envelope fa-lg"></i></a>
+        </div>
+        <p style="opacity: 0.3; font-size: 0.7rem; letter-spacing: 1px;">GVP COLLEGE RUSHIKONDA • MARCH 2026</p>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Custom Cursor (Desktop Only)
+        const cursor = document.getElementById('cursor');
+        if (cursor) {
+            window.addEventListener('mousemove', (e) => {
+                gsap.to(cursor, {
+                    x: e.clientX - 10,
+                    y: e.clientY - 10,
+                    duration: 0.1
+                });
+            });
+        }
+
+        // Hero Animation
+        const tl = gsap.timeline();
+        tl.from(".side", {
+            width: 0,
+            duration: 1.4,
+            stagger: 0.1,
+            ease: "expo.inOut"
+        })
+        .from(".hero-content", {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power3.out"
+        }, "-=0.4");
+
+        // Scroll Reveal
+        gsap.utils.toArray(".reveal").forEach((el) => {
+            gsap.to(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 90%",
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power2.out"
+            });
+        });
+
+        // Particle System
+        function initParticles(canvasId, color) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Particle {
+                constructor() {
+                    this.init();
+                }
+                init() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 1.5 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.4;
+                    this.speedY = (Math.random() - 0.5) * 0.4;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x > canvas.width || this.x < 0 || this.y > canvas.height || this.y < 0) {
+                        this.init();
+                    }
+                }
+                draw() {
+                    ctx.fillStyle = color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 40; i++) particles.push(new Particle());
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        initParticles('canvas-savory', '#ff5f00');
+        initParticles('canvas-sweet', '#d4a373');
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+  
